@@ -1,0 +1,20 @@
+services:
+  web-snip-box:
+    container_name: snip-box-dev
+    build: 
+      context: .
+    command: >
+      sh -c "python manage.py migrate && 
+             gunicorn -w 2 -b 0.0.0.0:9090 --env SnipBoox.wsgi:application --timeout 900"
+
+    volumes:
+      - .:/app
+
+    ports:
+      - "9090:9090"
+    environment:
+      - DEBUG=True
+    restart: always
+
+    networks:
+      - snipbook_network
